@@ -62,7 +62,7 @@ $$\nabla\times\tilde{\vec H}=k_0\varepsilon_r\vec E$$
 - $\varepsilon_r$ : Relative permittivity $\varepsilon\over\varepsilon_0$ (`er`)
 - $\mu_r$ : Relative permeability $\mu\over\mu_0$ (`ur`)
 
-[How does this normalization determined?](wiki/Derivation.md#magnetic-field-normalization)
+[How does this normalization determined?](Derivation#magnetic-field-normalization)
 
 # Fourier decomposition
 $$\vec E(x,y;z)=\sum_{mn}\vec E(m,n;z)e^{i(k_x(m,n)x+k_y(m,n)y)}$$
