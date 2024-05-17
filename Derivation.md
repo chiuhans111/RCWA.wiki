@@ -1,4 +1,8 @@
-# Magnetic Field Normalization
+# Derivation
+
+This page documents the important derivation to help people better understand the relationship between formulas and variables.
+
+## Magnetic Field Normalization
 we can observe if we apply linear, source-free, monochromatic assumption, we get the following equation:
 
 $$\nabla\times\vec E=i\omega\mu\vec H$$
