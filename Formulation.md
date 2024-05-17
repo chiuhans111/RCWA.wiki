@@ -54,7 +54,7 @@ $$\nabla\times\tilde{\vec H}=k_0\varepsilon_r\vec E$$
 - $\varepsilon_r$ : Relative permittivity $\varepsilon\over\varepsilon_0$ (`er`)
 - $\mu_r$ : Relative permeability $\mu\over\mu_0$ (`ur`)
 
-[How does this normalization determined?](/derivation/Magnetic-Field-Normalization.md)
+[How does this normalization determined?](https://github.com/chiuhans111/RCWA/wiki/Derivation#magnetic-field-normalization)
 
 ## Plane wave decomposition
 $$\vec E(x,y;z)=\sum_{mn}\vec E(m,n;z)e^{i(k_x(m,n)x+k_y(m,n)y)}$$
