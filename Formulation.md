@@ -1,6 +1,14 @@
 # Rigorous coupled wave analysis formulation
 
-This is a documentation to provide reference to important formula definition, and help people understand the implementation in the code. Some variable will have (`Variable Name`) to denote the short-form variable naming convention.
+> This is a documentation to provide reference to important formula definition, and help people understand the implementation in the code. Some variable will have (`Variable Name`) to denote the short-form variable naming convention.
+
+Rigorous coupled wave analysis (RCWA) is a method that solves [diffraction problem](#problem-definition) in periodic structure, such that we can leverage [Fourier decomposition](#fourier-decomposition) to help us formuate the problem into semi-analytical [matrix equation](#matrix-equation).
+
+Using the [boundary condition](#boundary-condition), we can solve the equation and find the [diffraction efficiency](#diffraction-efficiency) of the device we are interested in.
+
+# Problem Definition
+
+RCWA aims to solve diffraction efficiency problem inside periodic structure, by finding eigen electric-magnetic field modes exisiting in the structure that obeys [Maxwell Equation](#maxwell-equation) under the assumption of [linear material](#linear-material-assumption), [source-free](#source-free-assumption), and [monochromatic](#monochromatic-assumption).
 
 ## Maxwell Equation
 
@@ -54,9 +62,9 @@ $$\nabla\times\tilde{\vec H}=k_0\varepsilon_r\vec E$$
 - $\varepsilon_r$ : Relative permittivity $\varepsilon\over\varepsilon_0$ (`er`)
 - $\mu_r$ : Relative permeability $\mu\over\mu_0$ (`ur`)
 
-[How does this normalization determined?](https://github.com/chiuhans111/RCWA/wiki/Derivation#magnetic-field-normalization)
+[How does this normalization determined?](wiki/Derivation#magnetic-field-normalization)
 
-## Plane wave decomposition
+# Fourier decomposition
 $$\vec E(x,y;z)=\sum_{mn}\vec E(m,n;z)e^{i(k_x(m,n)x+k_y(m,n)y)}$$
 
 $$\tilde{\vec H}(x,y;z)=\sum_{mn}\vec H(m,n;z)e^{i(k_x(m,n)x+k_y(m,n)y)}$$
@@ -71,3 +79,17 @@ $$\mu_r(x,y)=\sum_{mn}\mu_r(m,n)e^{i(mG_xx+nG_yy)}$$
 
 - $\varepsilon_r(m,n)$ : Permittivity coefficients
 - $\mu_r(m,n)$ : Permeability coefficients
+
+# Matrix equation
+
+(WIP)
+
+# Boundary condition
+
+(WIP)
+
+## Scatter Matrix
+
+(WIP)
+
+# Diffraction Efficiency
