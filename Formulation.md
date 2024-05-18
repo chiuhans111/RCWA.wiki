@@ -130,13 +130,11 @@ $$
 {d\over dz}
 \begin{bmatrix}
 E_x \\ E_y
-\end{bmatrix}
-=
+\end{bmatrix}=
 \left(
 \begin{bmatrix} K_x\\ K_y \end{bmatrix}
 \varepsilon_r^{-1}
-\begin{bmatrix} K_y & -K_x \end{bmatrix}
-+
+\begin{bmatrix} K_y & -K_x \end{bmatrix}+
 \begin{bmatrix} 0&\mu_r\\ -\mu_r&0 \end{bmatrix}
 \right)
 \begin{bmatrix} \tilde{H_x} \\ \tilde{H_y} \end{bmatrix}
@@ -147,13 +145,11 @@ $$
 {d\over dz}
 \begin{bmatrix}
 \tilde{H_x} \\ \tilde{H_y}
-\end{bmatrix}
-=
+\end{bmatrix}=
 \left(
 \begin{bmatrix} K_x\\ K_y \end{bmatrix}
 \mu_r^{-1}
-\begin{bmatrix} K_y & -K_x \end{bmatrix}
-+
+\begin{bmatrix} K_y & -K_x \end{bmatrix}+
 \begin{bmatrix} 0&\varepsilon_r\\ -\varepsilon_r&0 \end{bmatrix}
 \right)
 \begin{bmatrix} E_x \\ E_y \end{bmatrix}
