@@ -109,7 +109,9 @@ E_x & E_y & E_z
 -{\partial\over\partial y} & {\partial\over\partial x} & 0 \\
 \end{bmatrix}
 \begin{bmatrix}
-E_x \\ E_y \\ E_z
+E_x \\ 
+E_y \\ 
+E_z
 \end{bmatrix}
 $$
 
@@ -128,7 +130,9 @@ $$
 -ik_y & ik_x & 0 \\
 \end{bmatrix}
 \begin{bmatrix}
-E_x \\ E_y \\ E_z
+E_x \\ 
+E_y \\ 
+E_z
 \end{bmatrix}=
 k_0\mu_r
 \begin{bmatrix}
@@ -151,7 +155,9 @@ $$
 \end{bmatrix}=
 k_0\varepsilon_r
 \begin{bmatrix}
-E_x \\ E_y \\ E_z
+E_x \\ 
+E_y \\ 
+E_z
 \end{bmatrix}
 $$
 
@@ -166,7 +172,9 @@ $$
 -iK_y & iK_x & 0 \\
 \end{bmatrix}
 \begin{bmatrix}
-E_x \\ E_y \\ E_z
+E_x \\ 
+E_y \\ 
+E_z
 \end{bmatrix}=
 \mu_r
 \begin{bmatrix}
@@ -189,7 +197,9 @@ $$
 \end{bmatrix}=
 \varepsilon_r
 \begin{bmatrix}
-E_x \\ E_y \\ E_z
+E_x \\ 
+E_y \\ 
+E_z
 \end{bmatrix}
 $$
 
