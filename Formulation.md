@@ -172,7 +172,8 @@ K_y & -K_x
 \end{bmatrix}
 \right)
 \begin{bmatrix} 
-E_x \\ E_y 
+E_x \\
+E_y 
 \end{bmatrix}
 $$
 
