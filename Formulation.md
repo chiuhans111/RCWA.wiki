@@ -128,7 +128,8 @@ $$U'(m,n;z)=\sum_{m_1n_1}U(m_1,n_1;z)u(m-m_1,n-n_1)$$
 $$
 {d\over dz}
 \begin{bmatrix}
-E_x \\ E_y
+E_x \\ 
+E_y
 \end{bmatrix}=
 \left(
 \begin{bmatrix}
@@ -154,7 +155,8 @@ $$
 $$
 {d\over dz}
 \begin{bmatrix}
-\tilde{H_x} \\ \tilde{H_y}
+\tilde{H_x} \\
+\tilde{H_y}
 \end{bmatrix}=
 \left(
 \begin{bmatrix}
