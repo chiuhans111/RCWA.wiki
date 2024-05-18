@@ -98,13 +98,11 @@ Expanding the curl operation, in matrix form:
 
 $$
 \nabla\times\vec E=
-
 \begin{vmatrix}
 \hat{x} & \hat{y} & \hat{z} \\
 \partial\over\partial x & \partial\over\partial y & \partial\over\partial z \\
 E_x & E_y & E_z
-\end{vmatrix}
-=
+\end{vmatrix}=
 \begin{bmatrix}
 0 & -{\partial\over\partial z} & {\partial\over\partial y} \\
 {\partial\over\partial z} & 0 & -{\partial\over\partial x} \\
@@ -131,8 +129,7 @@ $$
 \end{bmatrix}
 \begin{bmatrix}
 E_x \\ E_y \\ E_z
-\end{bmatrix}
-=
+\end{bmatrix}=
 k_0\mu_r
 \begin{bmatrix}
 \tilde{H_x} \\
@@ -151,8 +148,7 @@ $$
 \tilde{H_x} \\
 \tilde{H_y} \\
 \tilde{H_z}
-\end{bmatrix}
-=
+\end{bmatrix}=
 k_0\varepsilon_r
 \begin{bmatrix}
 E_x \\ E_y \\ E_z
@@ -171,8 +167,7 @@ $$
 \end{bmatrix}
 \begin{bmatrix}
 E_x \\ E_y \\ E_z
-\end{bmatrix}
-=
+\end{bmatrix}=
 \mu_r
 \begin{bmatrix}
 \tilde{H_x} \\
@@ -191,8 +186,7 @@ $$
 \tilde{H_x} \\
 \tilde{H_y} \\
 \tilde{H_z}
-\end{bmatrix}
-=
+\end{bmatrix}=
 \varepsilon_r
 \begin{bmatrix}
 E_x \\ E_y \\ E_z
@@ -204,7 +198,7 @@ $$
 
 ### Solving matrix equation
 
-Since we only expand in x, y dimension but not z, we can solve the equation seperately:
+Since we only expand in x, y dimensions but not z, we can solve the equation separately:
 
 $$
 \begin{bmatrix}
@@ -219,8 +213,7 @@ E_x \\ E_y
 iK_y\\
 -iK_x
 \end{bmatrix}
-E_z
-=
+E_z=
 \mu_r
 \begin{bmatrix}
 \tilde{H_x} \\
@@ -235,8 +228,7 @@ $$
 \begin{bmatrix}
 \tilde{H_x} \\
 \tilde{H_y}
-\end{bmatrix}
-=
+\end{bmatrix}=
 \varepsilon_r E_z
 $$
 
@@ -263,8 +255,7 @@ $$
 \end{bmatrix}
 \begin{bmatrix}
 E_x \\ E_y
-\end{bmatrix}
--
+\end{bmatrix}-
 \begin{bmatrix}
 K_y\\
 -K_x
@@ -276,8 +267,7 @@ K_y\\
 \begin{bmatrix}
 \tilde{H_x} \\
 \tilde{H_y}
-\end{bmatrix}
-=
+\end{bmatrix}=
 \mu_r
 \begin{bmatrix}
 \tilde{H_x} \\
@@ -295,8 +285,7 @@ $$
 \end{bmatrix}
 \begin{bmatrix}
 E_x \\ E_y
-\end{bmatrix}
-=
+\end{bmatrix}=
 \left(
 \begin{bmatrix}
 K_y\\
@@ -321,12 +310,9 @@ $$
 
 $$
 {d\over dz}
-
 \begin{bmatrix}
 E_x \\ E_y
-\end{bmatrix}
-=
-
+\end{bmatrix}=
 \left(
 \begin{bmatrix}
 K_x\\
@@ -350,12 +336,9 @@ $$
 
 $$
 {d\over dz}
-
 \begin{bmatrix}
 \tilde{H_x} \\ \tilde{H_y}
-\end{bmatrix}
-=
-
+\end{bmatrix}=
 \left(
 \begin{bmatrix}
 K_x\\
