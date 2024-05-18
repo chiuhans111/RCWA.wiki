@@ -2,11 +2,9 @@
 
 > This documentation provides a reference to important formula definitions and helps people understand the implementation in the code. Some variables will have (`Variable Name`) to denote the short-form variable naming convention.
 
-Rigorous coupled wave analysis (RCWA) is a method that solves [diffraction problem](#problem-definition) in a periodic structure, such that we can leverage [Fourier decomposition](#fourier-decomposition) to help us formulate the problem into semi-analytical [matrix equation](#matrix-equation).
+Rigorous coupled wave analysis (RCWA) is a method that solves [diffraction problem](#defining-the-problem) in a periodic structure, such that we can leverage [Fourier decomposition](#fourier-decomposition) to help us formulate the problem into semi-analytical [matrix equation](#matrix-equation). Using the [boundary condition](#solving-boundary-condition), we can solve the equation and [find the diffraction efficiency](#finding-diffraction-efficiency) of the device we are interested in.
 
-Using the [boundary condition](#boundary-condition), we can solve the equation and find the [diffraction efficiency](#diffraction-efficiency) of the device we are interested in.
-
-# Problem Definition
+# Defining the problem
 
 RCWA aims to solve diffraction efficiency problems inside periodic structures, by finding eigen electric-magnetic field modes existing in the structure that obeys [Maxwell Equation](#maxwell-equation) under the assumption of [linear material](#linear-material-assumption), [source-free](#source-free-assumption), and [monochromatic](#monochromatic-assumption).
 
@@ -52,21 +50,24 @@ $$\tilde{\vec H}=i\sqrt{\mu_0\over\varepsilon_0}\vec H$$
 
 - $\varepsilon_0$ Free-space permittivity
 - $\mu_0$ : Free-space permeability
-
-$$\nabla\times\vec E=k_0\mu_r\tilde{\vec H}$$
-
-$$\nabla\times\tilde{\vec H}=k_0\varepsilon_r\vec E$$
-
 - $k_0$ : Free-space wave number $2\pi\over\lambda_0$
     - $\lambda_0$ : Free-space wavelength (`wl`)
 - $\varepsilon_r$ : Relative permittivity $\varepsilon\over\varepsilon_0$ (`er`)
 - $\mu_r$ : Relative permeability $\mu\over\mu_0$ (`ur`)
 
-[How is this normalization determined?](Derivation#magnetic-field-normalization)
+[See derivation for the normalization term](Derivation#magnetic-field-normalization)
 
-# Fourier decomposition
+### Normalized Maxwell equation
+Linear, source-free, monochromatic.
 
-## Decomposition
+$$\nabla\times\vec E=k_0\mu_r\tilde{\vec H}$$
+
+$$\nabla\times\tilde{\vec H}=k_0\varepsilon_r\vec E$$
+
+
+## Fourier decomposition
+
+The entire problem is formulated in Fourier space with respect to the periodic structure.
 
 ### Plane-wave decomposition
 $$\vec E(x,y;z)=\sum_{mn}\vec E(m,n;z)e^{i(k_x(m,n)x+k_y(m,n)y)}$$
@@ -92,14 +93,20 @@ $$k_x(m,n)=k_{0x}+G_x(m, n)$$
 
 $$k_y(m,n)=k_{0y}+G_y(m, n)$$
 
-For rectangular lattice:
+- $k_{0x}, k_{0y}$ : x, y component of the incidence wave vector
+
+#### For rectangular lattice:
 
 $$G_x(m, n) = mG_{0x}$$
 
 $$G_y(m, n) = nG_{0y}$$
 
-- $k_{0x}, k_{0y}$ : x, y component of the incidence wave vector
 - $G_{0x}, G_{0y}$ : x, y component of the grating lattice vector
+
+$$G_{0x}={2\pi\over d_x}, G_{0y}={2\pi\over d_y}$$
+
+- $d_x$ : Period in x
+- $d_y$ : Period in y
 
 ## Convolution
 For any field $U$ (ex. $E$ or $H$) interact with material coefficient $u$ (ex. $\varepsilon_r$ or $\mu_r$):
@@ -110,22 +117,51 @@ $$u(x, y)=\sum_{mn}u(m,n)e^{i(G_x(m, n)x+G_y(m, n)y)}$$
 
 The effect of $u$ acts on $U$ is:
 
-$$u(x,y;z)\cdot U(x,y;z)$$
+$$u(x,y;z)\cdot U(x,y;z)=\sum_{mn}U'(m,n;z)e^{i(k_x(m,n)x+k_y(m,n)y)}$$
 
-$$=\sum_{mn}U(m,n;z)e^{i(k_x(m,n)x+k_y(m,n)y)}\cdot\sum_{mn}u(m,n)e^{i(G_x(m, n)x+G_y(m, n)y)}$$
+$$U'(m,n;z)=\sum_{m_1n_1}U(m_1,n_1;z)u(m-m_1,n-n_1)$$
 
-$$=\sum_{m_1n_1m_2n_2}U(m_1,n_1;z)e^{i(k_x(m_1,n_1)x+k_y(m_1,n_1)y)}\cdot u(m_2,n_2)e^{i(G_x(m_2, n_2)x+G_y(m_2, n_2)y)}$$
+[See derivation of Fourier convolution](Derivation#fourier-convolution)
 
-$$=\sum_{m_1n_1m_2n_2}U(m_1,n_1;z)u(m_2,n_2)\cdot e^{i(k_x(m_1,n_1)x+k_y(m_1,n_1)y+G_x(m_2, n_2)x+G_y(m_2, n_2)y)}$$
+## Matrix equation
+### Maxwell equation in matrix form
 
-$$=\sum_{m_1n_1m_2n_2}U(m_1,n_1;z)u(m_2,n_2)\cdot e^{i(k_x(m_1+m_2,n_1+n_2)x+k_y(m_1+m_2,n_1+n_2)y)}$$
+$$
+{d\over dz}
+\begin{bmatrix}
+E_x \\ E_y
+\end{bmatrix}
+=
+\left(
+\begin{bmatrix} K_x\\ K_y \end{bmatrix}
+\varepsilon_r^{-1}
+\begin{bmatrix} K_y & -K_x \end{bmatrix}
++
+\begin{bmatrix} 0&\mu_r\\ -\mu_r&0 \end{bmatrix}
+\right)
+\begin{bmatrix} \tilde{H_x} \\ \tilde{H_y} \end{bmatrix}
+$$
 
 
-# Matrix equation
+$$
+{d\over dz}
+\begin{bmatrix}
+\tilde{H_x} \\ \tilde{H_y}
+\end{bmatrix}
+=
+\left(
+\begin{bmatrix} K_x\\ K_y \end{bmatrix}
+\mu_r^{-1}
+\begin{bmatrix} K_y & -K_x \end{bmatrix}
++
+\begin{bmatrix} 0&\varepsilon_r\\ -\varepsilon_r&0 \end{bmatrix}
+\right)
+\begin{bmatrix} E_x \\ E_y \end{bmatrix}
+$$
 
-(WIP)
+[See derivation of matrix equation](Derivation#matrix-equation)
 
-# Boundary condition
+# Solving Boundary condition
 
 (WIP)
 
@@ -133,4 +169,6 @@ $$=\sum_{m_1n_1m_2n_2}U(m_1,n_1;z)u(m_2,n_2)\cdot e^{i(k_x(m_1+m_2,n_1+n_2)x+k_y
 
 (WIP)
 
-# Diffraction Efficiency
+# Finding Diffraction Efficiency
+
+(WIP)
