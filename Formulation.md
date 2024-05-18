@@ -125,21 +125,31 @@ $$U'(m,n;z)=\sum_{m_1n_1}U(m_1,n_1;z)u(m-m_1,n-n_1)$$
 
 ## Matrix equation
 ### Maxwell equation in matrix form
-
 $$
 {d\over dz}
 \begin{bmatrix}
 E_x \\ E_y
 \end{bmatrix}=
 \left(
-\begin{bmatrix} K_x\\ K_y \end{bmatrix}
+\begin{bmatrix}
+K_x\\
+K_y
+\end{bmatrix}
 \varepsilon_r^{-1}
-\begin{bmatrix} K_y & -K_x \end{bmatrix}+
-\begin{bmatrix} 0&\mu_r\\ -\mu_r&0 \end{bmatrix}
+\begin{bmatrix}
+K_y & -K_x
+\end{bmatrix}
++
+\begin{bmatrix}
+0&\mu_r\\
+-\mu_r&0
+\end{bmatrix}
 \right)
-\begin{bmatrix} \tilde{H_x} \\ \tilde{H_y} \end{bmatrix}
+\begin{bmatrix}
+\tilde{H_x} \\
+\tilde{H_y}
+\end{bmatrix}
 $$
-
 
 $$
 {d\over dz}
@@ -147,12 +157,23 @@ $$
 \tilde{H_x} \\ \tilde{H_y}
 \end{bmatrix}=
 \left(
-\begin{bmatrix} K_x\\ K_y \end{bmatrix}
+\begin{bmatrix}
+K_x\\
+K_y
+\end{bmatrix}
 \mu_r^{-1}
-\begin{bmatrix} K_y & -K_x \end{bmatrix}+
-\begin{bmatrix} 0&\varepsilon_r\\ -\varepsilon_r&0 \end{bmatrix}
+\begin{bmatrix}
+K_y & -K_x
+\end{bmatrix}
++
+\begin{bmatrix}
+0&\varepsilon_r\\
+-\varepsilon_r&0
+\end{bmatrix}
 \right)
-\begin{bmatrix} E_x \\ E_y \end{bmatrix}
+\begin{bmatrix} 
+E_x \\ E_y 
+\end{bmatrix}
 $$
 
 [See derivation of matrix equation](Derivation#matrix-equation)
