@@ -1,14 +1,14 @@
 # Rigorous coupled wave analysis formulation
 
-> This is a documentation to provide reference to important formula definition, and help people understand the implementation in the code. Some variable will have (`Variable Name`) to denote the short-form variable naming convention.
+> This documentation provides a reference to important formula definitions and helps people understand the implementation in the code. Some variables will have (`Variable Name`) to denote the short-form variable naming convention.
 
-Rigorous coupled wave analysis (RCWA) is a method that solves [diffraction problem](#problem-definition) in periodic structure, such that we can leverage [Fourier decomposition](#fourier-decomposition) to help us formuate the problem into semi-analytical [matrix equation](#matrix-equation).
+Rigorous coupled wave analysis (RCWA) is a method that solves [diffraction problem](#problem-definition) in a periodic structure, such that we can leverage [Fourier decomposition](#fourier-decomposition) to help us formulate the problem into semi-analytical [matrix equation](#matrix-equation).
 
 Using the [boundary condition](#boundary-condition), we can solve the equation and find the [diffraction efficiency](#diffraction-efficiency) of the device we are interested in.
 
 # Problem Definition
 
-RCWA aims to solve diffraction efficiency problem inside periodic structure, by finding eigen electric-magnetic field modes exisiting in the structure that obeys [Maxwell Equation](#maxwell-equation) under the assumption of [linear material](#linear-material-assumption), [source-free](#source-free-assumption), and [monochromatic](#monochromatic-assumption).
+RCWA aims to solve diffraction efficiency problems inside periodic structures, by finding eigen electric-magnetic field modes existing in the structure that obeys [Maxwell Equation](#maxwell-equation) under the assumption of [linear material](#linear-material-assumption), [source-free](#source-free-assumption), and [monochromatic](#monochromatic-assumption).
 
 ## Maxwell Equation
 
@@ -62,7 +62,7 @@ $$\nabla\times\tilde{\vec H}=k_0\varepsilon_r\vec E$$
 - $\varepsilon_r$ : Relative permittivity $\varepsilon\over\varepsilon_0$ (`er`)
 - $\mu_r$ : Relative permeability $\mu\over\mu_0$ (`ur`)
 
-[How does this normalization determined?](Derivation#magnetic-field-normalization)
+[How is this normalization determined?](Derivation#magnetic-field-normalization)
 
 # Fourier decomposition
 
@@ -78,7 +78,7 @@ $$\tilde{\vec H}(x,y;z)=\sum_{mn}\vec H(m,n;z)e^{i(k_x(m,n)x+k_y(m,n)y)}$$
 - $k_x(m,n), k_y(m,n)$ : x, y component of the wave vector
 - $m,n$ : Mode number, integer
 
-### Fourier expension of the material
+### Fourier expansion of the material
 $$\varepsilon_r(x, y)=\sum_{mn}\varepsilon_r(m,n)e^{i(mG_xx+nG_yy)}$$
 
 $$\mu_r(x,y)=\sum_{mn}\mu_r(m,n)e^{i(G_x(m, n)x+G_y(m, n)y)}$$
